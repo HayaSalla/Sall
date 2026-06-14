@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ trans('layout.direction', {}, true) }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+    {# ميتا تاجز وعنوان الصفحة وبيانات SEO يجهزها سلة تلقائياً #}
+    {{ salla_head() }}
+
+    {# روابط CSS الخاصة بالثيم #}
+    <link rel="stylesheet" href="{{ asset('styles/style.css') }}">
+
+    {% if theme.settings.branding.favicon %}
+        <link rel="icon" href="{{ theme.settings.branding.favicon }}">
+    {% endif %}
+
+    {% block styles %}{% endblock %}
+</head>
+
+<body class="theme-aura">
+
+    {# ====== الهيدر ====== #}
+    {% component 'header' %}
+
+    {# ====== شريط تنبيهات/إشعارات سلة (الشحن المجاني، رسائل النظام...) ====== #}
+    {{ salla_notifications() }}
+
+    {# ====== محتوى الصفحة ====== #}
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {# ====== الفوتر ====== #}
+    {% component 'footer' %}
+
+    {# ====== نافذة السلة السريعة ====== #}
+    {% component 'cart-drawer' %}
+
+    {# سكربتات سلة الأساسية (السلة، الإشعارات، إلخ) #}
+    {{ salla_scripts() }}
+
+    {# سكربت الثيم الخاص #}
+    <script src="{{ asset('scripts/app.js') }}" defer></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,49 @@
+<div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer__overlay" data-drawer-close="cart-drawer"></div>
+    <div class="cart-drawer__panel">
+        <div class="cart-drawer__header">
+            <h3>سلة المشتريات</h3>
+            <button class="icon-btn" data-drawer-close="cart-drawer" aria-label="إغلاق">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+
+        <div class="cart-drawer__items" data-cart-items>
+            {% if cart.items|length > 0 %}
+                {% for item in cart.items %}
+                    <div class="cart-item">
+                        <img src="{{ item.image }}" alt="{{ item.name }}" class="cart-item__img">
+                        <div class="cart-item__info">
+                            <p class="cart-item__name">{{ item.name }}</p>
+                            <p class="cart-item__price">{{ item.price|money }}</p>
+                            <div class="cart-item__qty">
+                                <button data-cart-decrease="{{ item.id }}">−</button>
+                                <span>{{ item.quantity }}</span>
+                                <button data-cart-increase="{{ item.id }}">+</button>
+                            </div>
+                        </div>
+                        <button class="cart-item__remove" data-cart-remove="{{ item.id }}" aria-label="حذف">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
+                        </button>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="cart-drawer__empty">
+                    <p>سلتك فارغة حالياً</p>
+                    <a href="{{ salla.url.home() }}" class="btn btn--outline">تصفح المنتجات</a>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if cart.items|length > 0 %}
+        <div class="cart-drawer__footer">
+            <div class="cart-drawer__total">
+                <span>الإجمالي</span>
+                <strong>{{ cart.total|money }}</strong>
+            </div>
+            <a href="{{ salla.url.checkout() }}" class="btn btn--primary btn--block">إتمام الطلب</a>
+            <a href="{{ salla.url.cart() }}" class="btn btn--outline btn--block">عرض السلة</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
